@@ -20,11 +20,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.querySelectorAll('.chapter-photo img[data-photo]').forEach((image) => {
-    image.addEventListener('load', () => {
-      image.closest('.chapter-photo').classList.add('has-photo');
-    }, { once: true });
-    image.src = image.dataset.photo;
+  // Las fotos cargan solas (src en el HTML). Aquí solo se añade el fundido
+  // y se oculta el texto de reemplazo cuando la foto ya está lista.
+  document.querySelectorAll('.chapter-photo img').forEach((image) => {
+    const frame = image.closest('.chapter-photo');
+    const showPhoto = () => {
+      image.classList.remove('is-loading');
+      frame.classList.add('has-photo');
+    };
+
+    if (image.complete && image.naturalWidth > 0) {
+      showPhoto();
+      return;
+    }
+    image.classList.add('is-loading');
+    image.addEventListener('load', showPhoto, { once: true });
+    image.addEventListener('error', () => { image.hidden = true; }, { once: true });
   });
 
   const daysTogether = document.getElementById('days-together');
@@ -50,8 +61,24 @@ document.addEventListener('DOMContentLoaded', () => {
       secondsTogether.textContent = String(seconds).padStart(2, '0');
     }
 
+    // Solo corre mientras la pestaña está visible (ahorra batería)
+    let clock = 0;
+    function startClock() {
+      if (clock) return;
+      updateTogetherTime();
+      clock = window.setInterval(updateTogetherTime, second);
+    }
+    function stopClock() {
+      window.clearInterval(clock);
+      clock = 0;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') startClock();
+      else stopClock();
+    });
     updateTogetherTime();
-    window.setInterval(updateTogetherTime, second);
+    if (document.visibilityState === 'visible') startClock();
   }
 
   const crest = document.querySelector('.crest');

@@ -4,7 +4,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="theme-color" content="#1a1130">
   <title>J &amp; P · Un mes juntos</title>
+  <!-- Va en línea (no en styles.css) para que el navegador lo lea antes de mostrar
+       la página; si espera a la hoja externa, la transición desde el libro se cancela. -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -14,6 +23,9 @@
 </head>
 
 <body>
+
+  <!-- Cinta marcapáginas: baja conforme avanzas en la lectura -->
+  <div class="reading-ribbon" aria-hidden="true"></div>
 
   <!-- ============ PORTADA ============ -->
   <header class="hero">
@@ -94,6 +106,7 @@
     </div>
   </header>
 
+  <main>
   <!-- ============ CRONICA DEL PRIMER MES ============ -->
   <section class="counter" aria-labelledby="first-month-title">
     <div class="counter-heading">
@@ -118,8 +131,8 @@
       <div class="chapter-grid">
         <article id="capitulo-1" class="chapter chapter--rosa">
           <figure class="chapter-photo">
-            <img data-photo="imagenes/m1/capitulo-1.jpeg" alt="Recuerdo de nuestra primera cita en el parque"
-              loading="lazy">
+            <img src="imagenes/m1/capitulo-1.jpeg" alt="Recuerdo de nuestra primera cita en el parque"
+              width="890" height="1600" loading="lazy" decoding="async">
             <figcaption>Fotografía del recuerdo · I</figcaption>
           </figure>
           <div class="chapter-copy">
@@ -132,8 +145,11 @@
         </article>
         <article id="capitulo-2" class="chapter chapter--morado">
           <figure class="chapter-photo">
-            <img data-photo="imagenes/m1/capitulo-2.jpeg" alt="Recuerdo del cumpleaños que celebramos juntos"
-              loading="lazy">
+            <img src="imagenes/m1/capitulo-2-1600.jpeg"
+              srcset="imagenes/m1/capitulo-2-1600.jpeg 1600w, imagenes/m1/capitulo-2.jpeg 4032w"
+              sizes="(max-width: 40em) 100vw, 30rem"
+              alt="Recuerdo del cumpleaños que celebramos juntos"
+              width="1600" height="1200" loading="lazy" decoding="async">
             <figcaption>Fotografía del recuerdo · II</figcaption>
           </figure>
           <div class="chapter-copy">
@@ -146,7 +162,8 @@
         </article>
         <article class="chapter chapter--naranja">
           <figure class="chapter-photo">
-            <img data-photo="imagenes/m1/capitulo-3.jpeg" alt="Recuerdo del picnic que planeamos juntos" loading="lazy">
+            <img src="imagenes/m1/capitulo-3.jpeg" alt="Recuerdo del picnic que planeamos juntos"
+              width="1280" height="960" loading="lazy" decoding="async">
             <figcaption>Fotografía del recuerdo · III</figcaption>
           </figure>
           <div class="chapter-copy">
@@ -159,8 +176,9 @@
         </article>
         <article class="chapter chapter--rosa">
           <figure class="chapter-photo">
-            <img data-photo="imagenes/m1/capitulo-4.jpeg"
-              alt="Un momento que representa todo lo que aún nos queda por vivir" loading="lazy">
+            <img src="imagenes/m1/capitulo-4.jpeg"
+              alt="Un momento que representa todo lo que aún nos queda por vivir"
+              width="900" height="1113" loading="lazy" decoding="async">
             <figcaption>Fotografía del recuerdo · IV</figcaption>
           </figure>
           <div class="chapter-copy">
@@ -195,7 +213,7 @@
   </section>
 
   <!-- ============ CAPITULO II · SEGUNDO MES ============ -->
-  <section id="segundo-mes" class="chapters" aria-labelledby="second-month-title">
+  <section id="segundo-mes" class="chapters">
     <div class="container">
       <div class="chapter-grid">
         <article id="capitulo-5" class="chapter chapter--rosa">
@@ -211,8 +229,8 @@
         </article>
         <article id="capitulo-6" class="chapter chapter--morado">
           <figure class="chapter-photo">
-            <img data-photo="imagenes/m2/capitulo-1.jpeg" alt="Recuerdo del primer capítulo del segundo mes"
-              loading="lazy">
+            <img src="imagenes/m2/capitulo-1.jpeg" alt="Recuerdo del primer capítulo del segundo mes"
+              width="1290" height="1221" loading="lazy" decoding="async">
             <figcaption>Espacio para fotografía · VI</figcaption>
           </figure>
           <div class="chapter-copy">
@@ -224,7 +242,8 @@
         </article>
         <article id="capitulo-7" class="chapter chapter--naranja">
           <figure class="chapter-photo">
-            <video controls playsinline preload="metadata" aria-label="Video del capítulo siete">
+            <video controls playsinline preload="metadata" loading="lazy" width="576" height="1024"
+              aria-label="Video del capítulo VII: vivir el momento">
               <source src="imagenes/m2/capitulo-2.mp4" type="video/mp4">
               Tu navegador no puede reproducir este video.
             </video>
@@ -351,99 +370,81 @@
           </g>
         </defs>
 
-        <g class="anim"
-          style="animation: jp-rise 1.1s cubic-bezier(.2,.8,.2,1) 0.5s both; transform-box: fill-box; transform-origin: 50% 100%">
-          <g class="anim"
-            style="animation: jp-sway 3.4s ease-in-out 1.7s infinite alternate; transform-box: fill-box; transform-origin: 50% 100%">
+        <g class="rise" style="--delay: .5s">
+          <g class="sway" style="--dur: 3.4s; --delay: 1.7s">
             <path d="M200 340 C 190 290, 160 250, 140 215" stroke="#4f7d63" stroke-width="4" fill="none"></path>
             <use href="#fl-o" transform="translate(140 215) scale(1.1)"></use>
           </g>
         </g>
-        <g class="anim"
-          style="animation: jp-rise 1.1s cubic-bezier(.2,.8,.2,1) 0.55s both; transform-box: fill-box; transform-origin: 50% 100%">
-          <g class="anim"
-            style="animation: jp-sway 3.8s ease-in-out 1.7s infinite alternate-reverse; transform-box: fill-box; transform-origin: 50% 100%">
+        <g class="rise" style="--delay: .55s">
+          <g class="sway" style="--dur: 3.8s; --delay: 1.7s; --dir: alternate-reverse">
             <path d="M320 340 C 330 290, 360 250, 380 215" stroke="#4f7d63" stroke-width="4" fill="none"></path>
             <use href="#fl-p" transform="translate(380 215) scale(1.1)"></use>
           </g>
         </g>
-        <g class="anim"
-          style="animation: jp-rise 1.1s cubic-bezier(.2,.8,.2,1) 0.65s both; transform-box: fill-box; transform-origin: 50% 100%">
-          <g class="anim"
-            style="animation: jp-sway 3.2s ease-in-out 1.8s infinite alternate; transform-box: fill-box; transform-origin: 50% 100%">
+        <g class="rise" style="--delay: .65s">
+          <g class="sway" style="--dur: 3.2s; --delay: 1.8s">
             <path d="M215 340 C 205 280, 180 220, 170 180" stroke="#4f7d63" stroke-width="4" fill="none"></path>
             <path d="M194 250 C 178 236, 166 238, 160 248 C 172 256, 186 256, 194 250 Z" fill="#5e9274"></path>
             <use href="#fl-p" transform="translate(170 180) scale(1.3)"></use>
           </g>
         </g>
-        <g class="anim"
-          style="animation: jp-rise 1.1s cubic-bezier(.2,.8,.2,1) 0.7s both; transform-box: fill-box; transform-origin: 50% 100%">
-          <g class="anim"
-            style="animation: jp-sway 3.6s ease-in-out 1.8s infinite alternate-reverse; transform-box: fill-box; transform-origin: 50% 100%">
+        <g class="rise" style="--delay: .7s">
+          <g class="sway" style="--dur: 3.6s; --delay: 1.8s; --dir: alternate-reverse">
             <path d="M305 340 C 315 280, 340 220, 350 180" stroke="#4f7d63" stroke-width="4" fill="none"></path>
             <path d="M326 250 C 342 236, 354 238, 360 248 C 348 256, 334 256, 326 250 Z" fill="#5e9274"></path>
             <use href="#fl-m" transform="translate(350 180) scale(1.3)"></use>
           </g>
         </g>
-        <g class="anim"
-          style="animation: jp-rise 1.1s cubic-bezier(.2,.8,.2,1) 0.8s both; transform-box: fill-box; transform-origin: 50% 100%">
-          <g class="anim"
-            style="animation: jp-sway 3s ease-in-out 1.9s infinite alternate; transform-box: fill-box; transform-origin: 50% 100%">
+        <g class="rise" style="--delay: .8s">
+          <g class="sway" style="--dur: 3s; --delay: 1.9s">
             <path d="M240 340 C 236 270, 214 190, 205 140" stroke="#4f7d63" stroke-width="4" fill="none"></path>
             <use href="#fl-m" transform="translate(205 140) scale(1.5)"></use>
           </g>
         </g>
-        <g class="anim"
-          style="animation: jp-rise 1.1s cubic-bezier(.2,.8,.2,1) 0.85s both; transform-box: fill-box; transform-origin: 50% 100%">
-          <g class="anim"
-            style="animation: jp-sway 3.3s ease-in-out 1.9s infinite alternate-reverse; transform-box: fill-box; transform-origin: 50% 100%">
+        <g class="rise" style="--delay: .85s">
+          <g class="sway" style="--dur: 3.3s; --delay: 1.9s; --dir: alternate-reverse">
             <path d="M280 340 C 284 270, 306 190, 315 140" stroke="#4f7d63" stroke-width="4" fill="none"></path>
             <use href="#fl-o" transform="translate(315 140) scale(1.5)"></use>
           </g>
         </g>
-        <g class="anim"
-          style="animation: jp-rise 1.2s cubic-bezier(.2,.8,.2,1) 0.95s both; transform-box: fill-box; transform-origin: 50% 100%">
-          <g class="anim"
-            style="animation: jp-sway 3.7s ease-in-out 2s infinite alternate; transform-box: fill-box; transform-origin: 50% 100%">
+        <g class="rise" style="--dur: 1.2s; --delay: .95s">
+          <g class="sway" style="--dur: 3.7s; --delay: 2s">
             <path d="M260 340 C 256 260, 264 160, 260 95" stroke="#4f7d63" stroke-width="5" fill="none"></path>
             <path d="M259 200 C 240 182, 226 184, 220 196 C 234 206, 250 206, 259 200 Z" fill="#5e9274"></path>
             <path d="M261 230 C 280 212, 294 214, 300 226 C 286 236, 270 236, 261 230 Z" fill="#5e9274"></path>
             <use href="#fl-p" transform="translate(260 95) scale(2)"></use>
           </g>
         </g>
-        <g class="anim"
-          style="animation: jp-rise 1.1s cubic-bezier(.2,.8,.2,1) 1.05s both; transform-box: fill-box; transform-origin: 50% 100%">
-          <g class="anim flower-back"
-            style="animation: jp-sway 3.1s ease-in-out 1.8s infinite alternate; transform-box: fill-box; transform-origin: 50% 100%">
+        <g class="rise" style="--delay: 1.05s">
+          <g class="sway" style="--dur: 3.1s; --delay: 1.8s">
             <use href="#fl-o" transform="translate(236 178) scale(0.8)"></use>
           </g>
-          <g class="anim flower-back"
-            style="animation: jp-sway 3.5s ease-in-out 2s infinite alternate-reverse; transform-box: fill-box; transform-origin: 50% 100%">
+          <g class="sway" style="--dur: 3.5s; --delay: 2s; --dir: alternate-reverse">
             <use href="#fl-p" transform="translate(286 182) scale(0.8)"></use>
           </g>
-          <g class="anim flower-back"
-            style="animation: jp-sway 2.9s ease-in-out 2.2s infinite alternate; transform-box: fill-box; transform-origin: 50% 100%">
+          <g class="sway" style="--dur: 2.9s; --delay: 2.2s">
             <use href="#fl-m" transform="translate(262 200) scale(0.7)"></use>
           </g>
         </g>
 
-        <ellipse class="anim" cx="230" cy="150" rx="4" ry="7" fill="#f28dbb"
-          style="animation: jp-drift-l 3.6s ease-out 1.6s infinite; transform-box: fill-box; transform-origin: center">
+        <ellipse class="petal" cx="230" cy="150" rx="4" ry="7" fill="#f28dbb"
+          style="--dur: 3.6s; --delay: 1.6s">
         </ellipse>
-        <ellipse class="anim" cx="290" cy="140" rx="4" ry="7" fill="#b48ef0"
-          style="animation: jp-drift-r 4s ease-out 2s infinite; transform-box: fill-box; transform-origin: center">
+        <ellipse class="petal petal--r" cx="290" cy="140" rx="4" ry="7" fill="#b48ef0"
+          style="--dur: 4s; --delay: 2s">
         </ellipse>
-        <ellipse class="anim" cx="260" cy="120" rx="3.5" ry="6" fill="#f7a35c"
-          style="animation: jp-drift-l 4.4s ease-out 2.4s infinite; transform-box: fill-box; transform-origin: center">
+        <ellipse class="petal" cx="260" cy="120" rx="3.5" ry="6" fill="#f7a35c"
+          style="--dur: 4.4s; --delay: 2.4s">
         </ellipse>
-        <ellipse class="anim" cx="200" cy="170" rx="3.5" ry="6" fill="#b48ef0"
-          style="animation: jp-drift-r 3.8s ease-out 2.8s infinite; transform-box: fill-box; transform-origin: center">
+        <ellipse class="petal petal--r" cx="200" cy="170" rx="3.5" ry="6" fill="#b48ef0"
+          style="--dur: 3.8s; --delay: 2.8s">
         </ellipse>
-        <ellipse class="anim" cx="330" cy="165" rx="4" ry="7" fill="#f28dbb"
-          style="animation: jp-drift-l 4.2s ease-out 3.1s infinite; transform-box: fill-box; transform-origin: center">
+        <ellipse class="petal" cx="330" cy="165" rx="4" ry="7" fill="#f28dbb"
+          style="--dur: 4.2s; --delay: 3.1s">
         </ellipse>
-        <ellipse class="anim" cx="250" cy="160" rx="3.5" ry="6" fill="#f7a35c"
-          style="animation: jp-drift-r 3.5s ease-out 3.4s infinite; transform-box: fill-box; transform-origin: center">
+        <ellipse class="petal petal--r" cx="250" cy="160" rx="3.5" ry="6" fill="#f7a35c"
+          style="--dur: 3.5s; --delay: 3.4s">
         </ellipse>
       </svg>
 
@@ -475,6 +476,7 @@
     <button type="button" class="btn" id="envelope-btn" aria-controls="envelope" aria-expanded="false">Abrir el
       sobre</button>
   </section>
+  </main>
 
   <!-- ============ PIE ============ -->
   <footer class="footer">
