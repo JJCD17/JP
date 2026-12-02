@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="theme-color" content="#1a1130">
+  <title>J &amp; P · Calendario de adviento</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="adviento.css">
+</head>
+
+<body class="advent-page">
+
+  <!-- Nieve dorada (la genera adviento.js) -->
+  <div class="advent-snow" aria-hidden="true"></div>
+
+  <main class="advent">
+    <header class="advent-head">
+      <a class="advent-back" href="historia.html">← Volver a nuestra historia</a>
+      <p class="eyebrow">Diciembre · 2026</p>
+      <h1 class="advent-title">Calendario de <span class="amp">adviento</span></h1>
+      <p class="advent-sub">Una puerta por día hasta Navidad. Cada una guarda algo para ti.</p>
+      <p class="advent-status" id="advent-status"></p>
+    </header>
+
+    <!-- Las 24 puertas las dibuja adviento.js -->
+    <div class="advent-grid" id="advent-grid" role="list"></div>
+
+    <p class="advent-toast" id="advent-toast" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- Ventana con el contenido de cada día -->
+  <dialog class="advent-dialog" id="advent-dialog" aria-labelledby="advent-dialog-day">
+    <div class="advent-card">
+      <button type="button" class="advent-close" id="advent-close" aria-label="Cerrar">✕</button>
+      <p class="advent-card-day" id="advent-dialog-day"></p>
+      <div class="advent-card-body" id="advent-dialog-body"></div>
+      <span class="advent-card-flourish" aria-hidden="true">✦</span>
+    </div>
+  </dialog>
+
+  <script src="adviento.js"></script>
+</body>
+
+</html>
