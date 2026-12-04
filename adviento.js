@@ -15,19 +15,19 @@
 const ANIO = 2026;
 
 // Prueba: cambia a true para desbloquear los 24 días; vuelve a false para activar fechas reales.
-const DESBLOQUEAR_TODOS = false;
+const DESBLOQUEAR_TODOS = true;
 
 const DIAS = [
     // primeros días bien configurados
     { dia: 1, tipo: 'frase', titulo: 'Empieza la cuenta', texto: 'Veinticuatro puertas, veinticuatro razones para sonreír. Esta es la primera de muchas Navidades que quiero pasar contigo.' },
     { dia: 2, tipo: 'cupon', titulo: 'Una cita sorpresa', texto: 'Válido por una cita planeada por mí de principio a fin. Tú solo llegas.' },
     { dia: 3, tipo: 'imagen', titulo: 'Recuerdo!', src: 'imagenes/adviento/img1.jpg', alt: 'Recuerdo del primer dibujo que hice para ti', texto: 'Un pequeño dibujo donde queria gritar que me gustabas' },
-    { dia: 4, tipo: 'cupon', titulo: 'Partida juntos', texto: 'Válido por una tarde de Minecraft juntos; tenemos nuestro mundo juntos avandonado :c.' },
-
-    { dia: 5, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 5.' }, // ejemplo de frase pendiente
-    { dia: 6, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
-    { dia: 7, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 7.' },  // ejemplo de frase pendiente
+    { dia: 4, tipo: 'cupon', titulo: 'Pregunta sorpresa', texto: 'Válido para que me hagas una pregunta sobre lo que sea, no puedo mentir.' },
+    { dia: 5, tipo: 'video', titulo: 'Video divertido', src: 'imagenes/adviento/video1.mp4', texto: 'Video divertido para alegrarte el día' },
+    { dia: 6, tipo: 'frase', titulo: 'Te amo', texto: 'Eres lo más importante para mi y lo mejor que me paso este año. Amo cada momento a tu lado asi sean 5 minutos o un dia entero.' },
+    { dia: 7, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
     { dia: 8, tipo: 'cupon', titulo: 'Maruchan con elote', texto: 'Válido por una marucha con elote preparada bien picosa.' },
+    
     { dia: 9, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 9.' },  // ejemplo de frase pendiente
     { dia: 10, tipo: 'cupon', titulo: 'Abrazo ilimitado', texto: 'Válido por un abrazo largo, sin prisa y sin soltarte.' },
     { dia: 11, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 11.' },  // ejemplo de frase pendiente
@@ -37,9 +37,9 @@ const DIAS = [
     { dia: 15, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 15.' },  // ejemplo de frase pendiente
 
     // otros tipo de sorpresas
-    { dia: 16, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img2.jpeg', alt: 'Recuerdo del primer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 14.' },
-    { dia: 17, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img3.jpeg', alt: 'Recuerdo del segundo dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 15.' },
-    { dia: 18, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img4.jpeg', alt: 'Recuerdo del tercer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 17.' },
+    { dia: 16, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img2.jpg', alt: 'Recuerdo del primer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 14.' },
+    { dia: 17, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img3.jpg', alt: 'Recuerdo del segundo dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 15.' },
+    { dia: 18, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img4.jpg', alt: 'Recuerdo del tercer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 17.' },
 
     { dia: 19, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 19.' },
     { dia: 20, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 20.' },
