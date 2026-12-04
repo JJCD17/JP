@@ -86,7 +86,14 @@
   flex: 1;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-auto-rows: minmax(5.5rem, 1fr);
+  grid-template-rows: repeat(6, minmax(5.5rem, 1fr));
+  grid-template-areas:
+    "slot1 slot1 slot2 slot3 slot3 slot4"
+    "slot5 slot5 slot6 slot7 slot7 slot8"
+    "slot9 slot9 slot10 slot11 slot11 slot12"
+    "slot13 slot13 slot14 slot15 slot16 slot16"
+    "slot17 slot18 slot18 slot19 slot19 slot20"
+    "slot21 slot21 slot22 slot23 slot24 slot24";
   gap: clamp(0.5rem, 1.4vw, 1rem);
   padding: clamp(0.625rem, 1.6vw, 1.125rem);
   border: 1px solid var(--oro);
@@ -95,10 +102,10 @@
     var(--tarjeta);
   box-shadow: inset 0 0 0 5px rgba(201, 169, 120, 0.12), 0 18px 40px rgba(5, 3, 10, 0.45);
 }
-@media (min-width: 64em) and (min-aspect-ratio: 16/10) {
-  .advent-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-}
 @media (max-width: 40em) {
+  [class*="door-slot-"] { grid-area: auto !important; }
+  .door-wide { grid-column: auto !important; }
+  .advent-grid { grid-template-areas: none; }
   .advent {
     min-height: 100dvh;
     padding: 0.75rem 0.625rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
@@ -137,7 +144,7 @@
   .advent-status { font-size: 0.6875rem; }
   .advent-grid {
     flex: none;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-rows: 3.75rem;
   }
 }
@@ -189,6 +196,18 @@
   perspective: 900px;
   -webkit-tap-highlight-color: transparent;
 }
+.door-slot-1 { grid-area: slot1; }.door-slot-2 { grid-area: slot2; }
+.door-slot-3 { grid-area: slot3; }.door-slot-4 { grid-area: slot4; }
+.door-slot-5 { grid-area: slot5; }.door-slot-6 { grid-area: slot6; }
+.door-slot-7 { grid-area: slot7; }.door-slot-8 { grid-area: slot8; }
+.door-slot-9 { grid-area: slot9; }.door-slot-10 { grid-area: slot10; }
+.door-slot-11 { grid-area: slot11; }.door-slot-12 { grid-area: slot12; }
+.door-slot-13 { grid-area: slot13; }.door-slot-14 { grid-area: slot14; }
+.door-slot-15 { grid-area: slot15; }.door-slot-16 { grid-area: slot16; }
+.door-slot-17 { grid-area: slot17; }.door-slot-18 { grid-area: slot18; }
+.door-slot-19 { grid-area: slot19; }.door-slot-20 { grid-area: slot20; }
+.door-slot-21 { grid-area: slot21; }.door-slot-22 { grid-area: slot22; }
+.door-slot-23 { grid-area: slot23; }.door-slot-24 { grid-area: slot24; }
 .door:nth-child(4n + 2) { --tono: var(--tinta-morado); }
 .door:nth-child(4n + 3) { --tono: var(--pino); }
 .door:nth-child(4n + 4) { --tono: var(--tinta-naranja); }

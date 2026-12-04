@@ -95,6 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const door = document.createElement('button');
         door.type = 'button';
         door.className = 'door';
+        const slot = ORDEN.indexOf(dia) + 1;
+        door.classList.add(`door-slot-${slot}`);
+        if ([1, 3, 5, 7, 9, 11, 13, 16, 18, 19, 21, 24].includes(slot)) {
+            door.classList.add('door-wide');
+        }
         door.setAttribute('role', 'listitem');
         door.dataset.dia = dia;
         door.innerHTML = `
