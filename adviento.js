@@ -25,11 +25,11 @@ const DIAS = [
     { dia: 4, tipo: 'cupon', titulo: 'Pregunta sorpresa', texto: 'Válido para que me hagas una pregunta sobre lo que sea, no puedo mentir.' },
     { dia: 5, tipo: 'video', titulo: 'Video divertido', src: 'imagenes/adviento/video1.mp4', texto: 'Video divertido para alegrarte el día' },
     { dia: 6, tipo: 'frase', titulo: 'Te amo', texto: 'Eres lo más importante para mi y lo mejor que me paso este año. Amo cada momento a tu lado asi sean 5 minutos o un dia entero.' },
-    { dia: 7, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
-    { dia: 8, tipo: 'cupon', titulo: 'Maruchan con elote', texto: 'Válido por una marucha con elote preparada bien picosa.' },
+    { dia: 7, tipo: 'cupon', titulo: 'Abrazo ilimitado', texto: 'Válido por un abrazo largo, sin prisa y sin soltarte.' },
+    { dia: 8, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
+    { dia: 9, tipo: 'cupon', titulo: 'Maruchan con elote', texto: 'Válido por una marucha con elote preparada bien picosa.' },
     
-    { dia: 9, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 9.' },  // ejemplo de frase pendiente
-    { dia: 10, tipo: 'cupon', titulo: 'Abrazo ilimitado', texto: 'Válido por un abrazo largo, sin prisa y sin soltarte.' },
+    { dia: 10, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 9.' },  // ejemplo de frase pendiente
     { dia: 11, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 11.' },  // ejemplo de frase pendiente
     { dia: 12, tipo: 'cupon', titulo: 'Maratón de películas', texto: 'Válido por una noche de películas. Tú eliges todas.' },
     { dia: 13, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 13.' },  // ejemplo de frase pendiente
