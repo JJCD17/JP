@@ -15,7 +15,7 @@
 const ANIO = 2026;
 
 // Prueba: cambia a true para desbloquear los 24 días; vuelve a false para activar fechas reales.
-const DESBLOQUEAR_TODOS = false;
+const DESBLOQUEAR_TODOS = true;
 
 const DIAS = [
     // primeros días bien configurados
@@ -26,28 +26,35 @@ const DIAS = [
     { dia: 5, tipo: 'video', titulo: 'Video divertido', src: 'imagenes/adviento/video1.mp4', texto: 'Video divertido para alegrarte el día' },
     { dia: 6, tipo: 'frase', titulo: 'Te amo', texto: 'Eres lo más importante para mi y lo mejor que me paso este año. Amo cada momento a tu lado asi sean 5 minutos o un dia entero.' },
     { dia: 7, tipo: 'cupon', titulo: 'Abrazo ilimitado', texto: 'Válido por un abrazo largo, sin prisa y sin soltarte.' },
-    { dia: 8, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
-    { dia: 9, tipo: 'cupon', titulo: 'Maruchan con elote', texto: 'Válido por una marucha con elote preparada bien picosa.' },
-    
-    { dia: 10, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 9.' },  // ejemplo de frase pendiente
-    { dia: 11, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 11.' },  // ejemplo de frase pendiente
-    { dia: 12, tipo: 'cupon', titulo: 'Maratón de películas', texto: 'Válido por una noche de películas. Tú eliges todas.' },
-    { dia: 13, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 13.' },  // ejemplo de frase pendiente
-    { dia: 14, tipo: 'cupon', titulo: 'Tú mandas', texto: 'Válido por un día en el que tú decides qué hacemos.' },
-    { dia: 15, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 15.' },  // ejemplo de frase pendiente
+    { dia: 8, tipo: 'imagen', titulo: 'Recordatorio', src: 'imagenes/adviento/img2.jpg', alt: 'Nuestra mascota', texto: 'Recordatorio de que ya se nos ha perdido la criatura muchas veces JAJAJA' },
+    { dia: 9, tipo: 'frase', titulo: 'Even when Im not with you, its only you', texto: 'Incluso cuando no estoy contigo, solo existes tú. Porque no importa qué tan ocupado esté mi día, siempre encuentro un momento para pensarte y recordar lo afortunado que soy de tenerte en mi vida.' },
 
-    // otros tipo de sorpresas
-    { dia: 16, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img2.jpg', alt: 'Recuerdo del primer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 14.' },
+    
+    { dia: 10, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
+    { dia: 11, tipo: 'cupon', titulo: 'Maruchan con elote', texto: 'Válido por una marucha con elote preparada bien picosa.' },
+    
+    { dia: 12, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 11.' },  // ejemplo de frase pendiente
+    
+
+    { dia: 13, tipo: 'cupon', titulo: 'Maratón de películas', texto: 'Válido por una noche de películas. Tú eliges todas.' },
+    
+
+    { dia: 14, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 13.' },  // ejemplo de frase pendiente
+    
+
+    { dia: 15, tipo: 'cupon', titulo: 'Tú mandas', texto: 'Válido por un día en el que tú decides qué hacemos.' },
+    
+
+    { dia: 16, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 15.' },  // ejemplo de frase pendiente
     { dia: 17, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img3.jpg', alt: 'Recuerdo del segundo dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 15.' },
     { dia: 18, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img4.jpg', alt: 'Recuerdo del tercer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 17.' },
-
     { dia: 19, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 19.' },
     { dia: 20, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 20.' },
     { dia: 21, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 21.' },
 
     // últimos días
     { dia: 22, tipo: 'cupon', titulo: 'Paseo de luces', texto: 'Válido por un paseo para ver las luces navideñas de la ciudad.' },
-    { dia: 23, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 23.' },
+    { dia: 23, tipo: 'frase', titulo: 'ya casi es navidad', texto: 'Solo para recordarte que ya casi es navidad. Y que quiero que sea la primera navidad de muchas más.' },
     { dia: 24, tipo: 'frase', titulo: 'Nochebuena', texto: 'La última puerta, pero no el último capítulo. Feliz Navidad, mi amor.' }
 ];
 
@@ -203,10 +210,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const sync = () => {
                 const usado = canjeados.has(dia);
                 coupon.classList.toggle('is-used', usado);
-                boton.textContent = usado ? 'Desmarcar canje' : 'Marcar como canjeado';
+                boton.textContent = usado ? 'Canjeado' : 'Marcar como canjeado';
+                boton.disabled = usado;
             };
             boton.addEventListener('click', () => {
-                if (canjeados.has(dia)) canjeados.delete(dia); else canjeados.add(dia);
+                if (canjeados.has(dia)) return;
+                canjeados.add(dia);
                 guardar(KEY_CANJEADOS, canjeados);
                 sync();
             });
