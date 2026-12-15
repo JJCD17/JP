@@ -18,7 +18,7 @@ const ANIO = 2026;
 const UTC_OFFSET_HORAS = 6; // Centro de México = UTC-6 (sin horario de verano desde 2022)
 
 // Prueba: cambia a true para desbloquear los 24 días; vuelve a false para activar fechas reales.
-const DESBLOQUEAR_TODOS = true;
+const DESBLOQUEAR_TODOS = false;
 
 const DIAS = [
     // primeros días bien configurados
