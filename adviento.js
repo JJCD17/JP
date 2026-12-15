@@ -18,7 +18,7 @@ const ANIO = 2026;
 const UTC_OFFSET_HORAS = 6; // Centro de México = UTC-6 (sin horario de verano desde 2022)
 
 // Prueba: cambia a true para desbloquear los 24 días; vuelve a false para activar fechas reales.
-const DESBLOQUEAR_TODOS = false;
+const DESBLOQUEAR_TODOS = true;
 
 const DIAS = [
     // primeros días bien configurados
@@ -47,16 +47,16 @@ const DIAS = [
     { dia: 12, tipo: 'cupon', titulo: 'Maruchan con elote', texto: 'Válido por una marucha con elote preparada bien picosa.' },
     { dia: 13, tipo: 'cupon', titulo: 'Maratón de películas', texto: 'Válido por una noche de películas. Tú eliges todas.' },
     { dia: 14, tipo: 'frase', titulo: 'Confesion', texto: 'Confiezo que cuando me dijiste Te amo por primera vez, me emocione mucho, porque yo tamien ya queria decirlo hace ya tiempo.' },
+    { dia: 15, tipo: 'imagen', titulo: 'Nosotros', src: 'imagenes/adviento/img4.jpeg', alt: 'Nosotros navideños' },
 
     // ajustar, no solo cupones
-    { dia: 15, tipo: 'cupon', titulo: 'Tú mandas', texto: 'Válido por un día en el que tú decides qué hacemos.' },
     { dia: 16, tipo: 'cupon', titulo: 'Fotos', texto: 'Válido por una sesión de fotos juntos.' },
     { dia: 17, tipo: 'cupon', titulo: 'Desayuno sorpresa', texto: 'Válido por un desayuno sorpresa.' },
     { dia: 18, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
 
     // faltan de configurar
     { dia: 19, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 19.' },  // ejemplo de frase pendiente
-    { dia: 18, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img4.jpg', alt: 'Recuerdo del tercer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 18.' },
+    { dia: 18, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img5.jpg', alt: 'Recuerdo del tercer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 18.' },
     { dia: 19, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 19.' },
     { dia: 20, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 20.' },
     { dia: 21, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 21.' },
@@ -237,6 +237,249 @@ document.addEventListener('DOMContentLoaded', () => {
         return node;
     };
 
+    function crearRompecabezas(info) {
+        const columnas = 4;
+        const filas = 3;
+        const total = columnas * filas;
+        const puzzle = el('section', 'advent-puzzle');
+        puzzle.setAttribute('aria-label', 'Rompecabezas del día 15');
+
+        const instrucciones = el('p', 'advent-puzzle-status', `Arrastra las piezas a su lugar o selecciona una pieza y luego su espacio. 0 de ${total} piezas.`);
+        instrucciones.setAttribute('role', 'status');
+        instrucciones.setAttribute('aria-live', 'polite');
+        const tablero = el('div', 'advent-puzzle-board');
+        tablero.setAttribute('aria-label', 'Tablero del rompecabezas');
+        const bandeja = el('div', 'advent-puzzle-tray');
+        bandeja.setAttribute('aria-label', 'Piezas disponibles');
+        const revolver = el('button', 'btn advent-puzzle-reset', 'Revolver piezas');
+        revolver.type = 'button';
+
+        puzzle.append(instrucciones, tablero, bandeja, revolver);
+
+        const imagen = new Image();
+        imagen.onload = preparar;
+        imagen.onerror = () => {
+            puzzle.replaceChildren(el('p', 'advent-media-missing', 'No se pudo cargar este recuerdo'));
+        };
+        imagen.src = info.src;
+
+        let relacionCelda = 1;
+        let seleccionada = null;
+        let colocadas = 0;
+        let piezas = [];
+        let espacios = [];
+
+        function signoBorde(fila, columna) {
+            return (fila * columnas + columna) % 2 === 0 ? 1 : -1;
+        }
+
+        function crearContorno(fila, columna) {
+            const bordes = [
+                fila === 0 ? 0 : -signoBorde(fila, columna),
+                columna === columnas - 1 ? 0 : signoBorde(fila, columna + 1),
+                fila === filas - 1 ? 0 : signoBorde(fila + 1, columna),
+                columna === 0 ? 0 : -signoBorde(fila, columna)
+            ];
+            const lados = [
+                { inicio: [0, 0], tangente: [1, 0], normal: [0, -1] },
+                { inicio: [100, 0], tangente: [0, 1], normal: [1, 0] },
+                { inicio: [100, 100], tangente: [-1, 0], normal: [0, 1] },
+                { inicio: [0, 100], tangente: [0, -1], normal: [-1, 0] }
+            ];
+            const punto = (lado, distancia, salida) => {
+                const x = lado.inicio[0] + lado.tangente[0] * distancia + lado.normal[0] * salida;
+                const y = lado.inicio[1] + lado.tangente[1] * distancia + lado.normal[1] * salida;
+                return `${x * relacionCelda} ${y}`;
+            };
+
+            let path = 'M 0 0';
+            lados.forEach((lado, indice) => {
+                const signo = bordes[indice];
+                path += ` L ${punto(lado, 34, 0)}`;
+                if (signo) {
+                    path += ` C ${punto(lado, 38, 0)} ${punto(lado, 40, signo * 12)} ${punto(lado, 44, signo * 12)}`;
+                    path += ` C ${punto(lado, 48, signo * 12)} ${punto(lado, 48, signo * 21)} ${punto(lado, 50, signo * 21)}`;
+                    path += ` C ${punto(lado, 52, signo * 21)} ${punto(lado, 52, signo * 12)} ${punto(lado, 56, signo * 12)}`;
+                    path += ` C ${punto(lado, 60, signo * 12)} ${punto(lado, 62, 0)} ${punto(lado, 66, 0)}`;
+                }
+                path += ` L ${punto(lado, 100, 0)}`;
+            });
+            return `${path} Z`;
+        }
+
+        function crearPieza(indice) {
+            const fila = Math.floor(indice / columnas);
+            const columna = indice % columnas;
+            const pieza = el('button', 'advent-puzzle-piece');
+            pieza.type = 'button';
+            pieza.dataset.puzzlePiece = String(indice);
+            pieza.setAttribute('aria-label', `Pieza ${indice + 1}`);
+            pieza.style.touchAction = 'none';
+            pieza.style.aspectRatio = String(relacionCelda);
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('viewBox', `${-22 * relacionCelda} -22 ${144 * relacionCelda} 144`);
+            svg.setAttribute('aria-hidden', 'true');
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            const clip = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+            const clipId = `advent-puzzle-clip-${indice}`;
+            clip.setAttribute('id', clipId);
+            const contorno = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            contorno.setAttribute('d', crearContorno(fila, columna));
+            clip.append(contorno);
+            defs.append(clip);
+
+            const imagenPieza = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+            imagenPieza.setAttribute('href', info.src);
+            imagenPieza.setAttribute('x', String(-columna * 100 * relacionCelda));
+            imagenPieza.setAttribute('y', String(-fila * 100));
+            imagenPieza.setAttribute('width', String(columnas * 100 * relacionCelda));
+            imagenPieza.setAttribute('height', String(filas * 100));
+            imagenPieza.setAttribute('preserveAspectRatio', 'none');
+            imagenPieza.setAttribute('clip-path', `url(#${clipId})`);
+            svg.append(defs, imagenPieza);
+            pieza.append(svg);
+            pieza.addEventListener('click', () => {
+                if (pieza.dataset.suppressClick === 'true' || pieza.classList.contains('is-placed')) return;
+                if (seleccionada) seleccionada.classList.remove('is-selected');
+                seleccionada = pieza;
+                pieza.classList.add('is-selected');
+                instrucciones.textContent = `Pieza ${indice + 1} seleccionada. Elige su espacio en el tablero.`;
+            });
+            configurarArrastre(pieza);
+            return pieza;
+        }
+
+        function colocar(pieza, indiceEspacio) {
+            const indicePieza = Number(pieza.dataset.puzzlePiece);
+            if (indicePieza !== indiceEspacio) {
+                instrucciones.textContent = 'Esa pieza no va ahí. ¡Prueba con otro espacio!';
+                return false;
+            }
+            if (pieza.classList.contains('is-placed')) return true;
+
+            pieza.classList.remove('is-selected');
+            pieza.classList.add('is-placed');
+            pieza.setAttribute('aria-label', `Pieza ${indicePieza + 1}, colocada`);
+            espacios[indiceEspacio].classList.add('is-filled');
+            espacios[indiceEspacio].append(pieza);
+            if (seleccionada === pieza) seleccionada = null;
+            colocadas++;
+            if (colocadas === total) {
+                puzzle.classList.add('is-complete');
+                instrucciones.textContent = '¡Lo lograste! Ya puedes ver nuestro recuerdo completo. ✨';
+            } else {
+                instrucciones.textContent = `${colocadas} de ${total} piezas colocadas. ¡Sigue así!`;
+            }
+            return true;
+        }
+
+        function configurarArrastre(pieza) {
+            let arrastre = null;
+            pieza.addEventListener('pointerdown', (event) => {
+                if (pieza.classList.contains('is-placed')) return;
+                const rect = pieza.getBoundingClientRect();
+                arrastre = {
+                    x: event.clientX,
+                    y: event.clientY,
+                    left: rect.left,
+                    top: rect.top,
+                    ancho: rect.width,
+                    alto: rect.height,
+                    activo: false
+                };
+                pieza.setPointerCapture(event.pointerId);
+            });
+            pieza.addEventListener('pointermove', (event) => {
+                if (!arrastre) return;
+                if (!arrastre.activo && Math.hypot(event.clientX - arrastre.x, event.clientY - arrastre.y) > 6) {
+                    arrastre.activo = true;
+                    pieza.classList.add('is-dragging');
+                    pieza.style.width = `${arrastre.ancho}px`;
+                    pieza.style.height = `${arrastre.alto}px`;
+                }
+                if (arrastre.activo) {
+                    pieza.style.left = `${arrastre.left + event.clientX - arrastre.x}px`;
+                    pieza.style.top = `${arrastre.top + event.clientY - arrastre.y}px`;
+                }
+            });
+            pieza.addEventListener('pointerup', (event) => {
+                if (!arrastre) return;
+                const fueArrastre = arrastre.activo;
+                if (fueArrastre) {
+                    const objetivo = document.elementFromPoint(event.clientX, event.clientY);
+                    const espacio = objetivo && objetivo.closest('[data-puzzle-slot]');
+                    pieza.dataset.suppressClick = 'true';
+                    setTimeout(() => { delete pieza.dataset.suppressClick; }, 0);
+                    pieza.classList.remove('is-dragging');
+                    pieza.style.removeProperty('left');
+                    pieza.style.removeProperty('top');
+                    pieza.style.removeProperty('width');
+                    pieza.style.removeProperty('height');
+                    if (!espacio || !colocar(pieza, Number(espacio.dataset.puzzleSlot))) bandeja.append(pieza);
+                }
+                arrastre = null;
+            });
+            pieza.addEventListener('pointercancel', () => {
+                if (!arrastre) return;
+                pieza.classList.remove('is-dragging');
+                pieza.style.removeProperty('left');
+                pieza.style.removeProperty('top');
+                pieza.style.removeProperty('width');
+                pieza.style.removeProperty('height');
+                bandeja.append(pieza);
+                arrastre = null;
+            });
+        }
+
+        function preparar() {
+            relacionCelda = imagen.naturalWidth / imagen.naturalHeight * filas / columnas;
+            puzzle.append(el('figcaption', 'advent-media-caption', info.alt || info.titulo));
+            tablero.style.aspectRatio = `${imagen.naturalWidth} / ${imagen.naturalHeight}`;
+            espacios = Array.from({ length: total }, (_, indice) => {
+                const espacio = el('button', 'advent-puzzle-slot');
+                espacio.type = 'button';
+                espacio.dataset.puzzleSlot = String(indice);
+                espacio.dataset.puzzleNumber = String(indice + 1);
+                espacio.setAttribute('aria-label', `Espacio ${indice + 1}`);
+                espacio.style.aspectRatio = String(relacionCelda);
+                espacio.addEventListener('click', () => {
+                    if (seleccionada) colocar(seleccionada, indice);
+                });
+                tablero.append(espacio);
+                return espacio;
+            });
+            piezas = Array.from({ length: total }, (_, indice) => crearPieza(indice));
+            revolver.addEventListener('click', () => {
+                colocadas = 0;
+                seleccionada = null;
+                puzzle.classList.remove('is-complete');
+                instrucciones.textContent = `Arrastra las piezas a su lugar o selecciona una pieza y luego su espacio. 0 de ${total} piezas.`;
+                espacios.forEach((espacio) => {
+                    espacio.replaceChildren();
+                    espacio.classList.remove('is-filled');
+                });
+                piezas.forEach((pieza) => {
+                    pieza.classList.remove('is-placed', 'is-selected', 'is-dragging');
+                    pieza.setAttribute('aria-label', `Pieza ${Number(pieza.dataset.puzzlePiece) + 1}`);
+                });
+                mezclar(piezas).forEach((pieza) => bandeja.append(pieza));
+            });
+            mezclar(piezas).forEach((pieza) => bandeja.append(pieza));
+        }
+
+        function mezclar(elementos) {
+            const resultado = [...elementos];
+            for (let i = resultado.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [resultado[i], resultado[j]] = [resultado[j], resultado[i]];
+            }
+            return resultado;
+        }
+
+        return puzzle;
+    }
+
     function mostrar(dia) {
         const info = DIAS.find((d) => d.dia === dia);
         dialogDay.textContent = `Día ${dia} · Diciembre`;
@@ -269,7 +512,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             if (info.titulo) dialogBody.append(el('h2', '', info.titulo));
 
-            if (info.tipo === 'imagen' || info.tipo === 'video') {
+            if (dia === 15 && info.tipo === 'imagen') {
+                dialogBody.append(crearRompecabezas(info));
+            } else if (info.tipo === 'imagen' || info.tipo === 'video') {
                 const figure = el('figure', 'advent-media');
                 const media = el(info.tipo === 'imagen' ? 'img' : 'video');
                 media.src = info.src;
