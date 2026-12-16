@@ -48,17 +48,15 @@ const DIAS = [
     { dia: 13, tipo: 'cupon', titulo: 'Maratón de películas', texto: 'Válido por una noche de películas. Tú eliges todas.' },
     { dia: 14, tipo: 'frase', titulo: 'Confesion', texto: 'Confiezo que cuando me dijiste Te amo por primera vez, me emocione mucho, porque yo tamien ya queria decirlo hace ya tiempo.' },
     { dia: 15, tipo: 'imagen', titulo: 'Nosotros', src: 'imagenes/adviento/img4.jpeg', alt: 'Nosotros navideños' },
+    { dia: 16, tipo: 'frase', titulo: 'Quiero estar contigo', texto: 'Quiero estar contigo porque eres la persona que le devolvió brillo a mis ojos, eres la persona que regresó a esa persona cursi, has conseguido cosas que no imaginé que volvería a tener. Cuando estoy contigo se me olvida todo, me haces sentir especial y me has demostrado mucho en tan poquito tiempo, por eso quiero estar contigo.' },
+    { dia: 17, tipo: 'cupon', titulo: 'Fotos', texto: 'Válido por una sesión de fotos juntos.' },
 
-    // ajustar, no solo cupones
-    { dia: 16, tipo: 'cupon', titulo: 'Fotos', texto: 'Válido por una sesión de fotos juntos.' },
-    { dia: 17, tipo: 'cupon', titulo: 'Desayuno sorpresa', texto: 'Válido por un desayuno sorpresa.' },
-    { dia: 18, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
+    // ajustar, son solo cupones
+    { dia: 18, tipo: 'cupon', titulo: 'Desayuno sorpresa', texto: 'Válido por un desayuno sorpresa.' },
+    { dia: 19, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
 
     // faltan de configurar
-    { dia: 19, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 19.' },  // ejemplo de frase pendiente
-    { dia: 18, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img5.jpg', alt: 'Recuerdo del tercer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 18.' },
-    { dia: 19, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 19.' },
-    { dia: 20, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 20.' },
+    { dia: 20, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img5.jpg', alt: 'Recuerdo del tercer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 18.' },
     { dia: 21, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 21.' },
 
     // últimos días
@@ -210,8 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
             avisar(t === null
                 ? 'Necesitas conexión a internet para abrir las puertas'
                 : faltan <= 1
-                ? `Paciencia… la puerta ${dia} se abre mañana`
-                : `Paciencia… faltan ${faltan} días para abrir la puerta ${dia}`);
+                    ? `Paciencia… la puerta ${dia} se abre mañana`
+                    : `Paciencia… faltan ${faltan} días para abrir la puerta ${dia}`);
             door.classList.remove('is-shaking');
             void door.offsetWidth;
             door.classList.add('is-shaking');
@@ -484,6 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const info = DIAS.find((d) => d.dia === dia);
         dialogDay.textContent = `Día ${dia} · Diciembre`;
         dialogBody.replaceChildren();
+        dialog.querySelector('.advent-card').classList.toggle('is-day16', dia === 16);
 
         if (info.tipo === 'cupon') {
             const coupon = el('div', 'advent-coupon');
@@ -541,6 +540,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 (info.items || []).forEach((item) => lista.append(el('li', '', item)));
                 dialogBody.append(lista);
                 if (info.cierre) dialogBody.append(el('p', 'advent-list-close', info.cierre));
+            } else if (dia === 16) {
+                const quote = el('p', 'advent-quote advent-quote-day16', info.texto);
+                dialogBody.append(quote);
             } else {
                 dialogBody.append(el('p', 'advent-quote', info.texto));
             }

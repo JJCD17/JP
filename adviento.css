@@ -450,6 +450,45 @@
 .advent-quote { font-style: italic; }
 .advent-quote::before { display: block; color: var(--tinta-morado); font-family: var(--font-titulo); font-size: 2.5rem; line-height: 0.8; content: "❝"; }
 
+.advent-card.is-day16 {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(226, 172, 190, 0.32), transparent 32%),
+    radial-gradient(circle at 12% 82%, rgba(201, 169, 120, 0.16), transparent 24%),
+    linear-gradient(135deg, rgba(138, 47, 99, 0.035), transparent 45%),
+    #f6ead8;
+  border: 2px solid rgba(201, 169, 120, 0.9);
+  box-shadow: 0 22px 55px rgba(5, 3, 10, 0.58), inset 0 0 0 5px rgba(138, 47, 99, 0.08);
+}
+.advent-card.is-day16::after {
+  position: absolute;
+  top: 1.15rem;
+  left: 50%;
+  color: rgba(138, 47, 99, 0.42);
+  font-size: 0.75rem;
+  letter-spacing: 0.55em;
+  content: "♥";
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.advent-card.is-day16 .advent-card-body h2 {
+  border-bottom-color: rgba(138, 47, 99, 0.34);
+  color: #7a315f;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.7);
+}
+.advent-card-body .advent-quote-day16 {
+  max-width: 31ch;
+  margin-top: -0.15rem;
+  color: #594153;
+  font-size: clamp(1.18rem, 1rem + 0.55vw, 1.38rem);
+  line-height: 1.45;
+}
+.advent-quote-day16::before {
+  margin-bottom: 0.75rem;
+  color: #a24d75;
+  text-shadow: 0 3px 12px rgba(138, 47, 99, 0.12);
+}
+
 /* Lista numerada (tipo 'lista') */
 .advent-list {
   display: flex;
