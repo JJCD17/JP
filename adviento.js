@@ -24,14 +24,14 @@ const DIAS = [
     // primeros días bien configurados
     { dia: 1, tipo: 'frase', titulo: 'Empieza la cuenta', texto: 'Veinticuatro puertas, veinticuatro razones para sonreír. Esta es la primera de muchas Navidades que quiero pasar contigo.' },
     { dia: 2, tipo: 'cupon', titulo: 'Una cita sorpresa', texto: 'Válido por una cita planeada por mí de principio a fin. Tú solo llegas.' },
-    { dia: 3, tipo: 'imagen', titulo: 'Recuerdo!', src: 'imagenes/adviento/img1.jpg', alt: 'Recuerdo del primer dibujo que hice para ti', texto: 'Un pequeño dibujo donde queria gritar que me gustabas' },
+    { dia: 3, tipo: 'imagen', titulo: 'Recuerdo!', src: 'imagenes/adviento/img1.jpg', alt: 'Recuerdo del primer dibujo que hice para ti', texto: 'Un pequeño dibujo donde quería gritar que me gustabas' },
     { dia: 4, tipo: 'cupon', titulo: 'Pregunta sorpresa', texto: 'Válido para que me hagas una pregunta sobre lo que sea, no puedo mentir.' },
     { dia: 5, tipo: 'video', titulo: 'Video divertido', src: 'imagenes/adviento/video1.mp4', texto: 'Video divertido para alegrarte el día' },
-    { dia: 6, tipo: 'frase', titulo: 'Te amo', texto: 'Eres lo más importante para mi y lo mejor que me paso este año. Amo cada momento a tu lado asi sean 5 minutos o un dia entero.' },
+    { dia: 6, tipo: 'frase', titulo: 'Te amo', texto: 'Eres lo más importante para mí y lo mejor que me pasó este año. Amo cada momento a tu lado, así sean 5 minutos o un día entero.' },
     { dia: 7, tipo: 'cupon', titulo: 'Abrazo ilimitado', texto: 'Válido por un abrazo largo, sin prisa y sin soltarte.' },
     { dia: 8, tipo: 'imagen', titulo: 'Recordatorio', src: 'imagenes/adviento/img2.jpg', alt: 'Nuestra mascota', texto: 'Recordatorio de que ya se nos ha perdido la criatura muchas veces JAJAJA' },
-    { dia: 9, tipo: 'frase', titulo: 'Even when Im not with you, its only you', texto: 'Incluso cuando no estoy contigo, solo existes tú. Porque no importa qué tan ocupado esté mi día, siempre encuentro un momento para pensarte y recordar lo afortunado que soy de tenerte en mi vida.' },
-    { dia: 10, tipo: 'imagen', titulo: 'Recuerdo', src: 'imagenes/adviento/img3.jpeg', alt: 'Recuerdo de nuestra primera salida juntos con tus amigos', texto: 'Recuerdo mucho ese dia porque fue el dia en el que confirme que no importa si me encuentro raro con gente que no conozco, con estar contigo me da tanta tranquilidad.' },
+    { dia: 9, tipo: 'frase', titulo: "Even when I'm not with you, it's only you", texto: 'Incluso cuando no estoy contigo, solo existes tú. Porque no importa qué tan ocupado esté mi día, siempre encuentro un momento para pensarte y recordar lo afortunado que soy de tenerte en mi vida.' },
+    { dia: 10, tipo: 'imagen', titulo: 'Recuerdo', src: 'imagenes/adviento/img3.jpeg', alt: 'Recuerdo de nuestra primera salida juntos con tus amigos', texto: 'Recuerdo mucho ese día porque fue el día en el que confirmé que no importa si me siento raro con gente que no conozco: estar contigo me da tanta tranquilidad.' },
     {
         dia: 11, tipo: 'lista', titulo: 'Mi persona favorita',
         texto: 'Podría hacer una lista infinita, pero empiezo por estas cinco:',
@@ -40,28 +40,33 @@ const DIAS = [
             'Tus mimos y abrazos me hacen sentir seguro y amado.',
             'Los pequeños gestos que haces, como animarme cuando estoy raro, me hacen sentir especial.',
             'La confianza que me das para ser yo mismo, incluso cuando me siento vulnerable.',
-            'Tu, simplemente tú, con todas tus virtudes y defectos, me haces sentir completo y feliz.'
+            'Tú, simplemente tú, con todas tus virtudes y defectos, me haces sentir completo y feliz.'
         ],
         cierre: 'Y todo lo demás que todavía me falta descubrir de ti.'
     },
-    { dia: 12, tipo: 'cupon', titulo: 'Maruchan con elote', texto: 'Válido por una marucha con elote preparada bien picosa.' },
+    { dia: 12, tipo: 'cupon', titulo: 'Maruchan con elote', texto: 'Válido por una maruchan con elote preparada bien picosa.' },
     { dia: 13, tipo: 'cupon', titulo: 'Maratón de películas', texto: 'Válido por una noche de películas. Tú eliges todas.' },
-    { dia: 14, tipo: 'frase', titulo: 'Confesion', texto: 'Confiezo que cuando me dijiste Te amo por primera vez, me emocione mucho, porque yo tamien ya queria decirlo hace ya tiempo.' },
+    { dia: 14, tipo: 'frase', titulo: 'Confesión', texto: 'Confieso que cuando me dijiste «Te amo» por primera vez, me emocioné mucho, porque yo también ya quería decírtelo desde hacía tiempo.' },
     { dia: 15, tipo: 'imagen', titulo: 'Nosotros', src: 'imagenes/adviento/img4.jpeg', alt: 'Nosotros navideños' },
     { dia: 16, tipo: 'frase', titulo: 'Quiero estar contigo', texto: 'Quiero estar contigo porque eres la persona que le devolvió brillo a mis ojos, eres la persona que regresó a esa persona cursi, has conseguido cosas que no imaginé que volvería a tener. Cuando estoy contigo se me olvida todo, me haces sentir especial y me has demostrado mucho en tan poquito tiempo, por eso quiero estar contigo.' },
     { dia: 17, tipo: 'cupon', titulo: 'Fotos', texto: 'Válido por una sesión de fotos juntos.' },
-
-    // ajustar, son solo cupones
-    { dia: 18, tipo: 'cupon', titulo: 'Desayuno sorpresa', texto: 'Válido por un desayuno sorpresa.' },
-    { dia: 19, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Valido para ir a la pista de hielo.' },
-
-    // faltan de configurar
-    { dia: 20, tipo: 'imagen', titulo: 'Escribe aquí', src: 'imagenes/adviento/img5.jpg', alt: 'Recuerdo del tercer dibujo que hice para ti', texto: 'Cambia este texto por una frase para el día 18.' },
-    { dia: 21, tipo: 'frase', titulo: 'Escribe aquí', texto: 'Cambia este texto por una frase para el día 21.' },
-
-    // últimos días
-    { dia: 22, tipo: 'cupon', titulo: 'Paseo de luces', texto: 'Válido por un paseo para ver las luces navideñas de la ciudad.' },
-    { dia: 23, tipo: 'frase', titulo: 'ya casi es navidad', texto: 'Solo para recordarte que ya casi es navidad. Y que quiero que sea la primera navidad de muchas más.' },
+    { dia: 18, tipo: 'imagen', titulo: 'El artista fake', src: 'imagenes/adviento/img5.jpeg', alt: 'Recuerdo del dibujo que hice en el picnic', texto: 'No soy el mejor artista, pero ese dibujo es especial, porque plasmé tus gustos con el toque de cariño que te tengo. Te prometo que para la próxima salida a hacer lienzos van a ser mejores dibujos.' },
+    { dia: 19, tipo: 'cupon', titulo: 'Desayuno sorpresa', texto: 'Válido por un desayuno sorpresa.' },
+    
+    {
+        dia: 20, tipo: 'lista', titulo: 'Planes para 2027',
+        texto: 'Este año fue increíble, pero el que viene quiero llenarlo de más momentos contigo:',
+        items: [
+            'Viajar juntos a un lugar al que ninguno de los dos haya ido.',
+            'Ver un amanecer/atardecer juntos.',
+            'Celebrar cada logro nuestro a lo grande.',
+            'Seguir perdiendo a la criatura… y encontrarla siempre.'
+        ],
+        cierre: 'Y lo más importante: que sigas siendo tú la persona con la que lo haga todo.'
+    },
+    { dia: 21, tipo: 'cupon', titulo: 'Cita divertida', texto: 'Válido para ir a la pista de hielo.' },
+    { dia: 22, tipo: 'frase', titulo: 'Ya casi es Navidad', texto: 'Solo para recordarte que ya casi es Navidad, y que quiero que sea la primera Navidad de muchas más.' },
+    { dia: 23, tipo: 'cupon', titulo: 'Paseo de luces', texto: 'Válido por un paseo para ver las luces navideñas de la ciudad.' },
     { dia: 24, tipo: 'frase', titulo: 'Nochebuena', texto: 'La última puerta, pero no el último capítulo. Feliz Navidad, mi amor.' }
 ];
 
